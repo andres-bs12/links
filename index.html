@@ -83,9 +83,68 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (max-width:640px){.wrap{padding:0 16px}.svc{padding:26px}.msgs{min-height:220px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.step::before{transform:none}}
+
+.hero{padding-bottom:0!important}
+.hero-row{align-items:stretch!important}
+.hero-copy{justify-content:center;padding-bottom:96px}
+.who{position:relative;flex:1 1 440px;min-width:0;min-height:620px}
+.who .person{position:absolute;right:0;bottom:0;width:min(470px,100%);margin:0;z-index:1;pointer-events:none}
+.who .person::before{content:"";position:absolute;left:-12%;right:-4%;top:-6%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(243,241,236,.09),rgba(226,70,44,.07) 50%,rgba(18,18,18,0));z-index:-1}
+.who .person img{display:block;width:100%;height:auto;filter:contrast(1.03) saturate(.94) brightness(.97)}
+.who .person::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(180deg,rgba(18,18,18,0),rgba(18,18,18,.5));pointer-events:none}
+.who .person figcaption{position:absolute;right:74%;top:22%;display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding-right:44px;text-align:right;white-space:nowrap;color:var(--cream)}
+.who .person figcaption b{font-size:16px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.who .person figcaption .role{font-size:12px;color:rgba(243,241,236,.72)}
+.who .person figcaption::after{content:"";position:absolute;right:0;top:9px;width:32px;height:1px;background:var(--red)}
+.who .person figcaption::before{content:"";position:absolute;right:-3px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;border:1px solid rgba(243,241,236,.2);background:#2a2a2a;display:block}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.chatdock{position:fixed;right:24px;bottom:0;z-index:60;display:flex;flex-direction:column;align-items:flex-end;color:var(--cream)}
+.chatdock .console{display:none;width:min(380px,calc(100vw - 32px));border-radius:20px 20px 0 0;border-bottom:0;box-shadow:0 -10px 60px -10px rgba(0,0,0,.5),0 0 0 1px rgba(243,241,236,.06)}
+.chatdock.open .console{display:block;animation:dock-in .3s cubic-bezier(.2,.7,.2,1)}
+.chatdock .msgs{min-height:0;max-height:min(46vh,340px);overflow-y:auto;overscroll-behavior:contain}
+.dock-btn{display:flex;align-items:center;gap:12px;min-height:60px;padding:9px 20px 9px 12px;border-radius:18px 18px 0 0;border:1px solid rgba(243,241,236,.18);border-bottom:0;background:var(--ink2);color:var(--cream);font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 -8px 40px -12px rgba(0,0,0,.55);transition:background .2s}
+.dock-btn:hover{background:var(--ink3)}
+.dock-btn .av{border-radius:50%;width:40px;height:40px}
+.dock-btn .t{display:flex;flex-direction:column;gap:2px}
+.dock-btn .t b{font-size:15px;font-weight:700;line-height:1.2}
+.dock-btn .t small{font-size:11px;color:rgba(243,241,236,.7)}
+.chatdock.open .dock-btn{display:none}
+.dock-x{width:44px;height:44px;margin:-6px -8px -6px 0;border-radius:12px;border:0;background:transparent;color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dock-x:hover{background:rgba(243,241,236,.08)}
+@keyframes dock-in{from{transform:translateY(100%)}to{transform:none}}
+@media (max-width:1099px){.who .person{width:min(400px,100%)}.who{min-height:540px}}
+@media (max-width:1023px){.hero-copy{padding-bottom:0}.who{min-height:0;display:flex;flex-direction:column;flex-basis:100%}.who .person{position:relative;right:auto;bottom:auto;align-self:center;width:min(340px,82%)}.who .person::before{left:-8%;right:-8%}.who .person figcaption{right:auto;top:auto;bottom:20%;left:50%;transform:translateX(-50%);flex-direction:row;align-items:center;gap:8px;padding:8px 14px 8px 28px;border-radius:999px;background:rgba(28,28,28,.92);border:1px solid rgba(243,241,236,.16)}.who .person figcaption b{font-size:13px}.who .person figcaption::after{display:none}.who .person figcaption::before{right:auto;left:12px;top:50%;margin-top:-4px;width:8px;height:8px}}
+@media (max-width:640px){.chatdock{right:12px}.dock-btn{min-height:56px;padding:8px 16px 8px 10px}.dock-btn .t small{display:none}.chatdock .console{width:calc(100vw - 24px)}}
 </style>
 </head>
 <body>
+<div class="chatdock" id="dock">
+<div class="console" id="dock-panel" aria-label="Agente de Andres">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(243,241,236,.1)">
+<div style="display:flex;align-items:center;gap:12px">
+<div class="av"><img src="andres-avatar.webp" width="160" height="160" alt=""></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:15px">Agente de Andres</span><span class="mono" style="font-size:11px;color:rgba(243,241,236,.65)">te dice por dónde empezar</span></div>
+</div>
+<div style="display:flex;align-items:center;gap:8px"><span class="mono" style="font-size:11px;color:var(--ink);background:var(--hl);padding:4px 10px;border-radius:999px">IA</span><button type="button" class="dock-x" aria-label="Cerrar el chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+</div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<form id="ask" style="display:flex;gap:10px;padding:14px 16px 18px;border-top:1px solid rgba(243,241,236,.1)">
+<label for="caso" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Escribe tu caso</label>
+<input id="caso" type="text" autocomplete="off" placeholder="Escribe tu caso: «tengo una clínica y…»" style="flex:1;min-width:0;font-family:inherit;font-size:15px;color:var(--cream);background:var(--ink);border:1px solid rgba(243,241,236,.18);border-radius:14px;padding:14px 16px">
+<button aria-label="Enviar" style="width:48px;height:48px;border-radius:14px;border:0;background:var(--red);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+</form>
+</div>
+<button type="button" class="dock-btn" id="dock-btn" aria-expanded="false" aria-controls="dock-panel"><span class="av"><img src="andres-avatar.webp" width="160" height="160" alt=""></span><span class="t"><b>Pregúntale a mi agente</b><small class="mono">te dice por dónde empezar · gratis</small></span><span class="live" aria-hidden="true"></span></button>
+</div>
+<script>(function(){var d=document.getElementById('dock'),b=document.getElementById('dock-btn'),y0=0,fine=window.matchMedia('(hover:hover)').matches;
+function set(o,user){d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);y0=window.scrollY;if(!user)return;if(o){if(fine){var i=document.getElementById('caso');if(i)i.focus({preventScroll:true})}}else b.focus({preventScroll:true})}
+b.addEventListener('click',function(){set(true,true)});
+d.querySelector('.dock-x').addEventListener('click',function(){set(false,true)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('open'))set(false,true)});
+window.addEventListener('scroll',function(){var i=document.getElementById('caso');if(d.classList.contains('open')&&!(i&&i.value)&&Math.abs(window.scrollY-y0)>60)set(false)},{passive:true});
+set(false)})();</script>
 
 <div class="dark grid">
 <header>
@@ -105,8 +164,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 </header>
 
 <section class="hero" style="padding:48px 0 96px">
-<div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:26px">
+<div class="wrap hero-row" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div class="hero-copy" style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:26px">
 <div class="rv mono" style="display:inline-flex;align-items:center;gap:10px;font-size:13px;color:rgba(243,241,236,.8)"><span class="dot" aria-hidden="true"></span>Todo gratis · paso a paso · con casos reales</div>
 <h1 class="rv">Aprende a automatizar tu negocio con <span class="serif" style="color:var(--red)">agentes</span> de IA.</h1>
 <p class="rv" style="margin:0;font-size:20px;line-height:1.5;color:rgba(243,241,236,.82);max-width:520px">Soy desarrollador backend. Comparto gratis los agentes, plantillas y apps que construyo, y en YouTube enseño paso a paso cómo los hago.</p>
@@ -117,20 +176,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 <div class="rv mono" style="font-size:12px;color:rgba(243,241,236,.65)">Atiendo en español · English · Deutsch</div>
 </div>
 
-<div class="console rv" style="flex:1 1 440px;min-width:0" aria-label="Demo del agente">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(243,241,236,.1)">
-<div style="display:flex;align-items:center;gap:12px">
-<div style="width:36px;height:36px;border-radius:12px;background:var(--red);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px">AB</div>
-<div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:15px">Agente de Andres</span><span class="mono" style="font-size:11px;color:rgba(243,241,236,.65)">te dice por dónde empezar</span></div>
-</div>
-<span class="mono" style="font-size:11px;color:var(--ink);background:var(--hl);padding:4px 10px;border-radius:999px">IA</span>
-</div>
-<div class="msgs" id="msgs" aria-live="polite"></div>
-<form id="ask" style="display:flex;gap:10px;padding:14px 16px 18px;border-top:1px solid rgba(243,241,236,.1)">
-<label for="caso" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Escribe tu caso</label>
-<input id="caso" type="text" autocomplete="off" placeholder="Escribe tu caso: «tengo una clínica y…»" style="flex:1;min-width:0;font-family:inherit;font-size:15px;color:var(--cream);background:var(--ink);border:1px solid rgba(243,241,236,.18);border-radius:14px;padding:14px 16px">
-<button aria-label="Enviar" style="width:48px;height:48px;border-radius:14px;border:0;background:var(--red);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-</form>
+<div class="who rv">
+<figure class="person"><img src="andres.webp" width="729" height="900" alt="Andres Beja, desarrollador backend, con los brazos cruzados" loading="eager"><figcaption><b>Andres Beja</b><span class="mono role">backend dev</span></figcaption></figure>
+
 </div>
 </div>
 </section>
